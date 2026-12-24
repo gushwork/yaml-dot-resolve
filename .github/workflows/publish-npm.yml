@@ -11,7 +11,7 @@ permissions:
 jobs:
   publish:
     name: Build and Publish
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.run_attempt == '1' && vars.RUNNER_LABEL || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -37,7 +37,7 @@ jobs:
   post-publish-test:
     name: Post-Publish Smoke Test
     needs: publish
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.run_attempt == '1' && vars.RUNNER_LABEL || 'ubuntu-latest' }}
     steps:
       - uses: actions/setup-node@v4
         with:

@@ -13,7 +13,7 @@ permissions:
 jobs:
   release:
     name: Create Release
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.run_attempt == '1' && vars.RUNNER_LABEL || 'ubuntu-latest' }}
 
     outputs:
       version-changed: ${{ steps.version.outputs.changed }}
